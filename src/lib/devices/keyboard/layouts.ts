@@ -252,7 +252,7 @@ export function getLayoutKeyLabel(key: KeyCode, layout: KeyboardLayout): string
             AltRight: "Right Alt",
             Backquote: "`",
             Backslash: "\\",
-            Backspace: "Backspace",
+            Backspace: isApplePlatform() ? "Delete" : "Backspace",
             BracketLeft: "[",
             BracketRight: "]",
             CapsLock: "CapsLock",
@@ -458,6 +458,11 @@ function getMetaKeyLabel(): string
     if (userAgent.includes("iphone") || userAgent.includes("ipad")) return "⌘";
 
     return "⊞"; // Windows key
+}
+
+function isApplePlatform(): boolean
+{
+    return /Mac|iPhone|iPad|iPod/.test(navigator.userAgent ?? "");
 }
 
 function _toLocaleTitleCase(input: string): string
